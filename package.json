@@ -8,10 +8,7 @@
     "server": "json-server db.json5 --watch --port 3001",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "copy404": "node copy404.js",
-    "predeploy": "npm run build && npm run copy404",
-    "deploy": "gh-pages -d dist"
+    "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.1.0",

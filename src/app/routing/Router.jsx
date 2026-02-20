@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { BASE_URL } from '../../shared/constants';
+import { BASE_URL } from '@/shared/constants';
 
 const gerParentPath = () => {
-  const pathName = window.location.pathname; // получаем текущий путь из URL
+  const pathname = window.location.pathname; // получаем текущий путь из URL
 
-  return pathName.startsWith(BASE_URL) 
-    ? pathName.slice(BASE_URL.length - 1) || '/' // если путь начинается с BASE_URL, удаляем его и возвращаем оставшуюся часть, или '/' если после удаления ничего не осталось
-    : pathName; // если путь не начинается с BASE_URL, возвращаем его как есть
+  return pathname.startsWith(BASE_URL) 
+    ? pathname.slice(BASE_URL.length - 1) || '/' // если путь начинается с BASE_URL, удаляем его и возвращаем оставшуюся часть, или '/' если после удаления ничего не осталось
+    : pathname; // если путь не начинается с BASE_URL, возвращаем его как есть
 }
 
 const matchPath = (path, route) => {

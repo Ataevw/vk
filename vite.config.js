@@ -2,10 +2,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 
-export default defineConfig(({ command }) => {
-  const isProd = command === 'build';
+export default defineConfig(({ mode }) => {
+  const isProd = mode === 'production';
+
   return {
-    base: isProd ? '/vk/' : '/', // локально '/' для dev/preview
+    base: isProd ? '/vk/' : '/',
     plugins: [react()],
     resolve: {
       alias: {
